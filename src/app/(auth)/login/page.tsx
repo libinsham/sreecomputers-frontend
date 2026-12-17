@@ -3,7 +3,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   LockKeyhole,
@@ -17,7 +17,7 @@ import { ApiError } from "@/lib/api";
 export default function LoginPage() {
   const { login, user, loading } = useAuth();
   const router = useRouter();
-  const params = useSearchParams();
+
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -34,9 +34,11 @@ export default function LoginPage() {
     setError("");
 
     try {
-      await login(username.trim(), password);
+            await login(username.trim(), password);
 
-      const next = params.get("next");
+      const next = new URLSearchParams(
+        window.location.search
+      ).get("next");
       router.replace(
         next && next.startsWith("/") && !next.startsWith("//")
           ? next
